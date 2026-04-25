@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>How to Help | SSD Clean Water</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .help-hero {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #e0f2ef, #c8e6e0);
+    }
+    .ways-container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+    .ways-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .way-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .way-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .way-btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 8px 20px;
+      background: #2a5298;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+    }
+    .impact-numbers {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      background: #0a3e6d;
+      color: white;
+      padding: 3rem;
+      border-radius: 30px;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    .impact-stat .number { font-size: 2.5rem; font-weight: bold; }
+    .donation-box, .volunteer-section {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .donation-amounts { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1rem 0; }
+    .amount {
+      padding: 10px 20px;
+      background: #e2e8f0;
+      border-radius: 40px;
+      cursor: pointer;
+    }
+    .amount.active { background: #2a5298; color: white; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+    }
+    .donate-btn, .submit-volunteer {
+      background: #2a5298;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a href="index.html" class="logo-container">
+      <img src="Clow_logo.PNG" alt="Clean Water For All logo" class="logo" />
+    </a>
+    <h1><a href="index.html" class="site-title">SSD Clean Water</a></h1>
+    <div class="spacer"></div>
+  </div>
+  <nav class="top-menu">
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="report.html">📝 Report Issue</a>
+      <a href="map.html">🗺️ Water Map</a>
+      <a href="learn.html">📘 Learn</a>
+      <a href="contact.html">📞 Contact</a>
+      <a href="help.html">🙌 How to Help</a>
+      <a href="dashboard.html">📊 Admin</a>
+    </div>
+    <div class="dropdown-nav">
+      <select id="quickNavDropdown" class="nav-dropdown">
+        <option value="">⚡ Quick Links ▼</option>
+        <option value="help.html">🙌 How to Help</option>
+        <option value="report.html">⚠️ Report Issue</option>
+        <option value="map.html">📍 Water Map</option>
+        <option value="learn.html">📖 Learn</option>
+        <option value="contact.html">✉️ Contact</option>
+        <option value="dashboard.html">🔐 Admin Portal</option>
+        <option value="help.html#donate">💙 Donate Now</option>
+        <option value="help.html#volunteer">🤝 Volunteer</option>
+      </select>
+    </div>
+  </nav>
+</header>
+
+<section class="help-hero">
+  <h1>💙 Your Support Changes Lives</h1>
+  <p>Every action, big or small, brings clean water closer to communities in South Sudan.</p>
+</section>
+
+<div class="ways-container">
+  <h2 class="section-title">Ways to Make an Impact</h2>
+  <div class="ways-grid">
+    <div class="way-card"><div class="way-icon">💰</div><h3>Donate</h3><p>Your financial support helps us drill new boreholes and repair broken water points.</p><a href="#donate" class="way-btn">Donate Now</a></div>
+    <div class="way-card"><div class="way-icon">🤝</div><h3>Volunteer</h3><p>Join our team of dedicated volunteers and make a direct impact.</p><a href="#volunteer" class="way-btn">Sign Up</a></div>
+    <div class="way-card"><div class="way-icon">📢</div><h3>Raise Awareness</h3><p>Share our mission with your network and educate others.</p><a href="#awareness" class="way-btn">Get Resources</a></div>
+  </div>
+
+  <div class="impact-numbers">
+    <div class="impact-stat"><div class="number" id="stat-people">1.2M+</div><div>People Reached</div></div>
+    <div class="impact-stat"><div class="number" id="stat-boreholes">540+</div><div>Boreholes Repaired</div></div>
+    <div class="impact-stat"><div class="number" id="stat-volunteers">0</div><div>Active Volunteers</div></div>
+    <div class="impact-stat"><div class="number" id="stat-donations">$0</div><div>Raised</div></div>
+  </div>
+
+  <div id="donate" class="donation-box">
+    <h3>💧 Make a Donation</h3>
+    <p>Every dollar provides clean water for one person for an entire month.</p>
+    <div class="donation-amounts">
+      <div class="amount" data-amount="10">$10</div>
+      <div class="amount" data-amount="25">$25</div>
+      <div class="amount" data-amount="50">$50</div>
+      <div class="amount" data-amount="100">$100</div>
+    </div>
+    <input type="text" id="donor-name" placeholder="Your Name (optional)">
+    <input type="email" id="donor-email" placeholder="Your Email (optional)">
+    <button class="donate-btn" onclick="processDonation()">Donate Now →</button>
+    <div id="donation-message" style="margin-top: 1rem;"></div>
+  </div>
+
+  <div id="volunteer" class="volunteer-section">
+    <h3>🙋‍♀️ Become a Volunteer</h3>
+    <form id="volunteerForm">
+      <input type="text" id="vol-name" placeholder="Full Name" required>
+      <input type="email" id="vol-email" placeholder="Email Address" required>
+      <input type="tel" id="vol-phone" placeholder="Phone Number">
+      <select id="vol-interest" required>
+        <option value="">Select your interest area</option>
+        <option>Community Outreach</option>
+        <option>Water Point Mapping</option>
+        <option>Educational Workshops</option>
+      </select>
+      <textarea id="vol-message" placeholder="Tell us why you'd like to volunteer..."></textarea>
+      <button type="submit" class="submit-volunteer">Submit Application →</button>
+      <div id="volunteer-message" style="margin-top: 1rem;"></div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 SSD Clean Water</p>
+  <p>📍 Juba, South Sudan | 📞 Hotline: 22665 | ✉️ support@SSDWater.org</p>
+</footer>
+
+<script>
+const STORAGE = {
+  DONATIONS: 'ssd_donations',
+  VOLUNTEERS: 'ssd_volunteers'
+};
+
+function initStorage() {
+  if (!localStorage.getItem(STORAGE.DONATIONS)) {
+    localStorage.setItem(STORAGE.DONATIONS, JSON.stringify([]));
+  }
+  if (!localStorage.getItem(STORAGE.VOLUNTEERS)) {
+    localStorage.setItem(STORAGE.VOLUNTEERS, JSON.stringify([]));
+  }
+}
+
+function getDonations() { return JSON.parse(localStorage.getItem(STORAGE.DONATIONS) || '[]'); }
+function saveDonations(d) { localStorage.setItem(STORAGE.DONATIONS, JSON.stringify(d)); }
+function getVolunteers() { return JSON.parse(localStorage.getItem(STORAGE.VOLUNTEERS) || '[]'); }
+function saveVolunteers(v) { localStorage.setItem(STORAGE.VOLUNTEERS, JSON.stringify(v)); }
+
+let selectedAmount = 25;
+document.querySelectorAll('.amount').forEach(el => {
+  el.addEventListener('click', function() {
+    document.querySelectorAll('.amount').forEach(a => a.classList.remove('active'));
+    this.classList.add('active');
+    selectedAmount = parseInt(this.dataset.amount);
+  });
+});
+document.querySelector('.amount').classList.add('active');
+
+function processDonation() {
+  const donorName = document.getElementById('donor-name').value || 'Anonymous';
+  const donations = getDonations();
+  const newId = donations.length > 0 ? Math.max(...donations.map(d => d.id)) + 1 : 1;
+  
+  donations.push({
+    id: newId,
+    donor_name: donorName,
+    amount: selectedAmount,
+    status: 'completed',
+    transaction_id: 'MOCK_' + Date.now(),
+    created_at: new Date().toISOString()
+  });
+  saveDonations(donations);
+  
+  document.getElementById('donation-message').innerHTML = `✅ Thank you for your donation of $${selectedAmount}! Your support saves lives.`;
+  document.getElementById('donor-name').value = '';
+  document.getElementById('donor-email').value = '';
+  updateStats();
+  setTimeout(() => document.getElementById('donation-message').innerHTML = '', 3000);
+}
+
+document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const volunteers = getVolunteers();
+  const newId = volunteers.length > 0 ? Math.max(...volunteers.map(v => v.id)) + 1 : 1;
+  
+  volunteers.push({
+    id: newId,
+    full_name: document.getElementById('vol-name').value,
+    email: document.getElementById('vol-email').value,
+    phone: document.getElementById('vol-phone').value,
+    interest_area: document.getElementById('vol-interest').value,
+    message: document.getElementById('vol-message').value,
+    status: 'pending',
+    created_at: new Date().toISOString()
+  });
+  saveVolunteers(volunteers);
+  
+  document.getElementById('volunteer-message').innerHTML = '✅ Application submitted! Our team will contact you.';
+  this.reset();
+  updateStats();
+  setTimeout(() => document.getElementById('volunteer-message').innerHTML = '', 3000);
+});
+
+function updateStats() {
+  const volunteers = getVolunteers();
+  const donations = getDonations();
+  const totalDonations = donations.reduce((sum, d) => sum + (d.status === 'completed' ? d.amount : 0), 0);
+  document.getElementById('stat-volunteers').textContent = volunteers.length;
+  document.getElementById('stat-donations').textContent = `$${totalDonations.toLocaleString()}`;
+}
+
+initStorage();
+updateStats();
+// Dropdown navigation handler - add this to all pages
+const navDropdown = document.getElementById('quickNavDropdown');
+if (navDropdown) {
+  navDropdown.addEventListener('change', function(e) {
+    const target = e.target.value;
+    if (target && target !== '') {
+      window.location.href = target;
+    }
+    this.value = '';
+  });
+}
+</script>
+</body>
+</html>

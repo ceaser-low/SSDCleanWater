@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Learn About Water | SSD Clean Water</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Only keep page-specific styles (remove header/footer duplicates) */
+        .learn-section {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 2rem 2.5rem;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -15px rgba(0, 40, 30, 0.08);
+        }
+
+        .learn-section h2 {
+            font-size: 2rem;
+            margin-top: 1.8rem;
+            margin-bottom: 1rem;
+            color: #0a4b55;
+            border-left: 5px solid #2abf9c;
+            padding-left: 1.2rem;
+        }
+
+        .learn-section h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .learn-section h3 {
+            font-size: 1.7rem;
+            margin: 2rem 0 1rem;
+            color: #1d6f5c;
+        }
+
+        .learn-section p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+            color: #2a4b4b;
+        }
+
+        .stat-highlight {
+            background: #e2f3ef;
+            border-radius: 24px;
+            padding: 1.4rem 2rem;
+            margin: 1.8rem 0;
+            border-left: 6px solid #1f9a7e;
+        }
+
+        .stat-highlight p {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .water-tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 1.8rem 0 1rem;
+        }
+
+        .tip-card {
+            background: #f9fefc;
+            border-radius: 20px;
+            padding: 1.3rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+            border: 1px solid #d4ece4;
+            transition: transform 0.2s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            border-color: #9fd3c4;
+        }
+
+        .tip-card strong {
+            display: block;
+            font-size: 1.2rem;
+            color: #127c64;
+            margin-bottom: 0.6rem;
+        }
+
+        .infographic-note {
+            background: #eef3fa;
+            padding: 1.2rem 2rem;
+            border-radius: 28px;
+            margin: 2rem 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        ul {
+            margin: 1rem 0 1.5rem 2rem;
+        }
+
+        li {
+            margin: 0.6rem 0;
+            font-size: 1rem;
+        }
+
+        hr {
+            margin: 2rem 0;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #c0e0d8, #ffffff);
+        }
+
+        @media (max-width: 700px) {
+            .learn-section {
+                padding: 1.5rem;
+                margin: 1rem;
+            }
+            .learn-section h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- UPDATED HEADER: Logo left, title centered, dropdown menu -->
+<header>
+  <div class="topbar">
+    <a href="index.html" class="logo-container">
+      <img src="Clow_logo.PNG" alt="Clean Water For All logo" class="logo" />
+    </a>
+    <h1><a href="index.html" class="site-title">SSD Clean Water</a></h1>
+    <div class="spacer"></div>
+  </div>
+  <nav class="top-menu">
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="report.html">📝 Report Issue</a>
+      <a href="map.html">🗺️ Water Map</a>
+      <a href="learn.html">📘 Learn</a>
+      <a href="contact.html">📞 Contact</a>
+      <a href="help.html">🙌 How to Help</a>
+      <a href="dashboard.html">📊 Admin</a>
+    </div>
+    <div class="dropdown-nav">
+      <select id="quickNavDropdown" class="nav-dropdown">
+        <option value="">⚡ Quick Links ▼</option>
+        <option value="help.html">🙌 How to Help</option>
+        <option value="report.html">⚠️ Report Issue</option>
+        <option value="map.html">📍 Water Map</option>
+        <option value="learn.html">📖 Learn</option>
+        <option value="contact.html">✉️ Contact</option>
+        <option value="dashboard.html">🔐 Admin Portal</option>
+        <option value="help.html#donate">💙 Donate Now</option>
+        <option value="help.html#volunteer">🤝 Volunteer</option>
+      </select>
+    </div>
+  </nav>
+</header>
+
+<section class="learn-section">
+    <h2>💧 Understanding Clean Water & Sanitation for All</h2>
+    <p>Safe drinking water, sanitation, and hygiene (WASH) are fundamental pillars of public health, human dignity, and sustainable development. The United Nations Sustainable Development Goal 6 aims to ensure availability and sustainable management of water and sanitation for everyone by 2030. However, rapid population growth, urbanization, climate variability, and increased agricultural and industrial demand continue to strain global water resources.</p>
+
+    <div class="stat-highlight">
+        <p>🌍 <strong>Global snapshot (latest data):</strong> Despite progress, <strong>2.2 billion people</strong> still lack safely managed drinking water. <strong>3.4 billion</strong> lack safely managed sanitation, and <strong>1.7 billion</strong> lack basic handwashing facilities at home. Water stress affects every continent, with over 1.8 billion people living in areas where water demand exceeds renewable supply.</p>
+    </div>
+
+    <p>Water scarcity is projected to intensify with rising global temperatures, affecting both developed and developing regions. In South Sudan and many parts of sub-Saharan Africa, the situation is critical: seasonal droughts, limited infrastructure, and waterborne diseases like cholera and diarrhea remain leading causes of child mortality. At the current pace, universal access to safely managed water may not be achieved until 2049—almost two decades behind the SDG 6 target.</p>
+
+    <p>Investments in resilient water infrastructure, protection of wetlands and watersheds, and community-led hygiene education are among the most cost-effective interventions. Moreover, water-use efficiency in agriculture (which consumes 70% of global freshwater) and reducing non-revenue water losses in urban systems are key strategies to reduce water stress.</p>
+
+    <h2>🌱 Why Water Education Matters</h2>
+    <p>Access to water, sanitation, and hygiene is recognized as a human right by the United Nations General Assembly. But beyond rights, water is the bedrock of poverty reduction, food security, gender equality, peacebuilding, and climate adaptation. When communities understand water safety—from source protection to household treatment—the ripple effects save lives, improve school attendance (especially for girls), and strengthen local economies.</p>
+
+    <p>In South Sudan, only 41% of the population has access to basic drinking water services, and nearly 70% practice open defecation due to lack of latrines. This contamination cycle fuels recurrent outbreaks of diarrheal diseases. Education breaks this cycle: teaching families to boil water, build handwashing stations, and protect wells from livestock contamination can reduce waterborne illness by up to 45%.</p>
+
+    <div class="stat-highlight">
+        <p>📊 <strong>Did you know?</strong> Every $1 invested in water and sanitation yields an average $4.3 in economic returns through reduced health costs, higher productivity, and fewer premature deaths. For rural areas with the most basic services, the return can exceed $7 per dollar.</p>
+    </div>
+
+    <h2>⚠️ Emerging Water Challenges</h2>
+    <p>Beyond scarcity, water quality is deteriorating globally. Agricultural runoff (fertilizers, pesticides), industrial discharge, and untreated sewage contaminate freshwater sources. In low-income settings, <strong>arsenic, fluoride, and microbial pathogens</strong> threaten millions. Climate change adds unpredictability: floods wash out wells and latrines; droughts shrink rivers and groundwater tables. Transboundary water basins (rivers and lakes shared by two or more countries) cover more than 40% of the world's population, yet cooperative management remains weak, increasing regional tensions.</p>
+
+    <p>Furthermore, the world loses an estimated $260 billion annually due to inadequate water supply and sanitation. Without a paradigm shift—integrating nature-based solutions, smart monitoring, and inclusive governance—the most vulnerable populations will continue to bear the heaviest burden.</p>
+
+    <h2>🌊 Water & Climate Change: The Vicious Cycle</h2>
+    <p>Climate change intensifies water insecurity. Rising temperatures alter precipitation patterns, causing severe floods and prolonged droughts. Melting glaciers threaten freshwater supplies for billions. Warmer waters also fuel waterborne diseases: cholera thrives in higher temperatures. By 2050, up to 5 billion people could face water scarcity at least one month per year.</p>
+
+    <p>However, water is also a powerful solution. Protecting and restoring water-related ecosystems (mangroves, peatlands, forests) sequesters carbon and buffers extreme weather. Solar-powered water pumping, rainwater harvesting, and efficient drip irrigation reduce emissions while enhancing resilience. Every climate action plan must place water at its center.</p>
+
+    <div class="infographic-note">
+        💡 "Safe water and sanitation are not just a goal—they are the foundation for all other development goals. Without water security, we cannot end poverty, achieve gender equality, or build climate resilience." — UN Water
+    </div>
+
+    <h2>🏡 Practical Water Safety Tips for Every Household</h2>
+    <p>Empower your family and community with these evidence-based actions to prevent water-related diseases and protect local water sources:</p>
+    
+    <div class="water-tips-grid">
+        <div class="tip-card">
+            <strong>🔥 1. Boil or Treat</strong>
+            Bring water to a rolling boil for at least 1 minute (3 minutes at high altitudes). If fuel is scarce, use water purification tablets, solar disinfection (SODIS), or liquid chlorine.
+        </div>
+        <div class="tip-card">
+            <strong>🏺 2. Safe Storage</strong>
+            Store treated water in narrow-mouthed, lidded containers made of ceramic, plastic, or stainless steel. Clean containers weekly with soap and scrubbing.
+        </div>
+        <div class="tip-card">
+            <strong>🧼 3. Hygiene First</strong>
+            Wash hands with soap and clean water before eating, after using the latrine, and after handling children's waste. Handwashing reduces diarrhea by up to 47%.
+        </div>
+        <div class="tip-card">
+            <strong>🚫 4. Protect Sources</strong>
+            Keep livestock away from wells and springs. Build fences around water points. Never defecate within 50 meters of any water source.
+        </div>
+        <div class="tip-card">
+            <strong>💧 5. Rainwater Harvesting</strong>
+            Collect roof runoff using clean gutters into covered tanks or jerrycans. First-flush diverters improve water quality.
+        </div>
+        <div class="tip-card">
+            <strong>🌿 6. Manage Waste</strong>
+            Construct pit latrines away from wells (downhill if possible). Compost organic waste and avoid dumping chemicals near water bodies.
+        </div>
+    </div>
+
+    <h2>📘 Community & School WASH Education</h2>
+    <p>Schools are powerful platforms for lifelong water habits. The SSD Clean Water Initiative partners with local educators to implement <strong>WASH clubs</strong>, child-to-child campaigns, and hygiene infrastructure improvements. Key lessons include:</p>
+    <ul>
+        <li>✅ The fecal-oral route and how to break transmission</li>
+        <li>✅ Maintenance of handpumps and community wells</li>
+        <li>✅ Menstrual hygiene management with safe water access</li>
+        <li>✅ Water conservation techniques in gardens and homes</li>
+    </ul>
+    <p>If you are a teacher or community leader, <a href="contact.html" style="color:#1a8f7a; font-weight:500;">contact our education team</a> for free downloadable posters, lesson plans, and support for establishing WASH committees.</p>
+
+    <h2>🤝 How You Can Make a Difference</h2>
+    <p>Education leads to action. Everyone—from students to local authorities—can contribute to water security:</p>
+    <ul>
+        <li><strong>🏘️ Household level:</strong> Fix leaking taps, collect rainwater, and always keep a water treatment method at home.</li>
+        <li><strong>🏫 Community level:</strong> Participate in well-cleaning days, report broken handpumps via our <a href="report.html">report page</a>, and share water safety messages with neighbors.</li>
+        <li><strong>📣 Advocacy:</strong> Use social media to spread awareness about Clean Water & Sanitation. Tag @SSDWaterInitiative and share water-saving tips.</li>
+        <li><strong>💙 Support:</strong> Donations fund new boreholes, repair kits, and hygiene training. <a href="help.html">Visit our "How to Help" page</a> to contribute.</li>
+    </ul>
+
+    <div class="stat-highlight" style="background:#dff0f5;">
+        <p>📢 <strong>South Sudan context:</strong> Over 60% of the population relies on surface water (rivers, ponds) during dry seasons. These sources are often contaminated. Simple household chlorination and safe storage can cut child diarrhea by 30-50%. Join our community trainers program to become a water safety champion.</p>
+    </div>
+
+    <hr />
+
+    <h3>📖 Further Learning Resources</h3>
+    <p>Expand your understanding of water, sanitation, and hygiene with these credible sources:</p>
+    <ul>
+        <li>🌐 WHO/UNICEF Joint Monitoring Programme (JMP) – <em>Progress on household drinking water, sanitation and hygiene</em></li>
+        <li>📘 UN World Water Development Report – <em>annual flagship report on global water trends</em></li>
+        <li>💧 The Water Project – <em>case studies on rural water solutions in Sub-Saharan Africa</em></li>
+        <li>📚 Clean Water & Sanitation Data Portal – <em>interactive country profiles and indicators</em></li>
+    </ul>
+    <p>Remember: Water education saves lives, empowers communities, and builds a sustainable future. Every small action—teaching one child, fixing one leak, treating one jerrycan—contributes to a world where clean water flows for everyone.</p>
+
+    <div style="margin: 2rem 0 0.5rem; text-align: center; font-size: 0.9rem; color: #548c7a;">
+        🌟 <strong>Together we can achieve Clean Water for All</strong> — Learn, Act, Share. 🌟
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 SSD Clean Water</p>
+    <p style="margin-top: 0.25rem;">📍 Juba, South Sudan | 📞 22665 | ✉️ support@SSDWater.org | 💬 +211 915 600 261</p>
+</footer>
+
+<script>
+    // Dropdown navigation handler
+    const navDropdown = document.getElementById('quickNavDropdown');
+    if (navDropdown) {
+        navDropdown.addEventListener('change', function(e) {
+            const target = e.target.value;
+            if (target && target !== '') {
+                window.location.href = target;
+            }
+            this.value = '';
+        });
+    }
+    
+    // Logo fallback if image missing
+    const logoImg = document.querySelector('.logo');
+    if (logoImg) {
+        logoImg.addEventListener('error', function() {
+            this.src = 'https://placehold.co/52x52?text=💧';
+        });
+    }
+</script>
+</body>
+</html>

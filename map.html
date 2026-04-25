@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Map | SSD Clean Water</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 500px; width: 100%; border-radius: 12px; margin-top: 20px; }
+        .map-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .water-points-list {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .water-point { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; }
+        .water-point:hover { background: #f5f5f5; }
+        .status-safe { color: #28a745; font-weight: bold; }
+        .status-warning { color: #ffc107; font-weight: bold; }
+        .status-danger { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a href="index.html" class="logo-container">
+      <img src="Clow_logo.PNG" alt="Clean Water For All logo" class="logo" />
+    </a>
+    <h1><a href="index.html" class="site-title">SSD Clean Water</a></h1>
+    <div class="spacer"></div>
+  </div>
+  <nav class="top-menu">
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="report.html">📝 Report Issue</a>
+      <a href="map.html">🗺️ Water Map</a>
+      <a href="learn.html">📘 Learn</a>
+      <a href="contact.html">📞 Contact</a>
+      <a href="help.html">🙌 How to Help</a>
+      <a href="dashboard.html">📊 Admin</a>
+    </div>
+    <div class="dropdown-nav">
+      <select id="quickNavDropdown" class="nav-dropdown">
+        <option value="">⚡ Quick Links ▼</option>
+        <option value="help.html">🙌 How to Help</option>
+        <option value="report.html">⚠️ Report Issue</option>
+        <option value="map.html">📍 Water Map</option>
+        <option value="learn.html">📖 Learn</option>
+        <option value="contact.html">✉️ Contact</option>
+        <option value="dashboard.html">🔐 Admin Portal</option>
+        <option value="help.html#donate">💙 Donate Now</option>
+        <option value="help.html#volunteer">🤝 Volunteer</option>
+      </select>
+    </div>
+  </nav>
+</header>
+
+<div class="map-container">
+    <div class="map-header">
+        <h2>🗺️ Water Sources in South Sudan</h2>
+        <p>Click on markers to see water point details</p>
+    </div>
+    <div id="map"></div>
+    <div class="water-points-list">
+        <h3>📍 Water Points Near You</h3>
+        <div id="waterPointsList"></div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    const waterPoints = [
+        {id: 1, name: "Juba Public Borehole", lat: 4.8594, lng: 31.5713, status: "safe", type: "Borehole", description: "Clean water source, operational 24/7"},
+        {id: 2, name: "Wau Community Well", lat: 7.7000, lng: 27.9833, status: "warning", type: "Well", description: "Needs maintenance, water level low"},
+        {id: 3, name: "Malakal Water Point", lat: 9.5333, lng: 31.6500, status: "safe", type: "Hand Pump", description: "Recently repaired"},
+        {id: 4, name: "Bor River Access", lat: 6.2167, lng: 31.5500, status: "danger", type: "River", description: "Contaminated, needs treatment"},
+        {id: 5, name: "Rumbek Borehole", lat: 6.8000, lng: 29.6833, status: "safe", type: "Borehole", description: "Solar powered"}
+    ];
+    
+    let map;
+    
+    function getStatusColor(status) {
+        switch(status) {
+            case 'safe': return '#28a745';
+            case 'warning': return '#ffc107';
+            case 'danger': return '#dc3545';
+            default: return '#6c757d';
+        }
+    }
+    
+    function initMap() {
+        map = L.map('map').setView([6.877, 31.307], 6);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        
+        waterPoints.forEach(point => {
+            const marker = L.marker([point.lat, point.lng]).addTo(map);
+            const popupContent = `
+                <div style="min-width: 200px;">
+                    <h4>${point.name}</h4>
+                    <p><strong>Type:</strong> ${point.type}</p>
+                    <p><strong>Status:</strong> <span style="color: ${getStatusColor(point.status)}; font-weight: bold;">${point.status.toUpperCase()}</span></p>
+                    <p>${point.description}</p>
+                    <hr>
+                    <a href="report.html" style="background: #2a5298; color: white; padding: 4px 8px; text-decoration: none; border-radius: 4px;">Report Issue</a>
+                </div>
+            `;
+            marker.bindPopup(popupContent);
+        });
+        
+        const container = document.getElementById('waterPointsList');
+        container.innerHTML = waterPoints.map(point => `
+            <div class="water-point" onclick="map.setView([${point.lat}, ${point.lng}], 12)">
+                <h4>${point.name}</h4>
+                <p>${point.type} - <span class="status-${point.status}">${point.status.toUpperCase()}</span></p>
+                <p>${point.description}</p>
+            </div>
+        `).join('');
+    }
+    
+    document.addEventListener('DOMContentLoaded', initMap);
+    // Dropdown navigation handler - add this to all pages
+const navDropdown = document.getElementById('quickNavDropdown');
+if (navDropdown) {
+  navDropdown.addEventListener('change', function(e) {
+    const target = e.target.value;
+    if (target && target !== '') {
+      window.location.href = target;
+    }
+    this.value = '';
+  });
+}
+</script>
+
+<footer>
+  <p>© SSD Clean Water</p>
+  <p>📍 Juba, South Sudan | 📞 Hotline: 22665 | ✉️ support@SSDWater.org</p>
+</footer>
+</body>
+</html>

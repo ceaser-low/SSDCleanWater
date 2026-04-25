@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | SSD Clean Water</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-container {
+      max-width: 400px;
+      margin: 80px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .login-container h2 {
+      text-align: center;
+      color: #1e3c72;
+      margin-bottom: 10px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+    .login-btn {
+      width: 100%;
+      background: #2a5298;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .login-btn:hover {
+      background: #1e3c72;
+    }
+    .message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+    }
+    .info-message {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <div class="topbar">
+    <a href="index.html" class="logo-container">
+      <img src="Clow_logo.PNG" alt="Clean Water For All logo" class="logo" />
+    </a>
+    <h1><a href="index.html" class="site-title">SSD Clean Water</a></h1>
+    <div class="spacer"></div>
+  </div>
+  <nav class="top-menu">
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="report.html">📝 Report Issue</a>
+      <a href="map.html">🗺️ Water Map</a>
+      <a href="learn.html">📘 Learn</a>
+      <a href="contact.html">📞 Contact</a>
+      <a href="help.html">🙌 How to Help</a>
+      <a href="dashboard.html">📊 Admin</a>
+    </div>
+    <div class="dropdown-nav">
+      <select id="quickNavDropdown" class="nav-dropdown">
+        <option value="">⚡ Quick Links ▼</option>
+        <option value="help.html">🙌 How to Help</option>
+        <option value="report.html">⚠️ Report Issue</option>
+        <option value="map.html">📍 Water Map</option>
+        <option value="learn.html">📖 Learn</option>
+        <option value="contact.html">✉️ Contact</option>
+        <option value="dashboard.html">🔐 Admin Portal</option>
+        <option value="help.html#donate">💙 Donate Now</option>
+        <option value="help.html#volunteer">🤝 Volunteer</option>
+      </select>
+    </div>
+  </nav>
+</header>
+
+  <div class="login-container">
+    <h2>🔐 Admin Login</h2>
+    
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="username" required placeholder="Enter username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required placeholder="Enter password">
+      </div>
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    <div id="message" class="message" style="display: none;"></div>
+  </div>
+<footer>
+    <p>© 2026 SSD Clean Water</p>
+    <p style="margin-top: 0.25rem;">📍 Juba, South Sudan | 📞 22665 | ✉️ support@SSDWater.org | 💬 +211 915 600 261</p>
+</footer>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const messageDiv = document.getElementById("message");
+      
+      messageDiv.className = "message info-message";
+      messageDiv.textContent = "⏳ Logging in...";
+      messageDiv.style.display = "block";
+      
+      // Simple frontend authentication
+      setTimeout(() => {
+        if (username === "clow" && password === "clow123") {
+          localStorage.setItem('adminToken', 'mock_token_' + Date.now());
+          messageDiv.className = "message success-message";
+          messageDiv.textContent = "✅ Login successful! Redirecting to dashboard...";
+          
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 1000);
+        } else {
+          messageDiv.className = "message error-message";
+          messageDiv.textContent = "❌ Invalid username or password. Try: clow / clow123";
+        }
+      }, 500);
+    });
+    // Dropdown navigation handler - add this to all pages
+const navDropdown = document.getElementById('quickNavDropdown');
+if (navDropdown) {
+  navDropdown.addEventListener('change', function(e) {
+    const target = e.target.value;
+    if (target && target !== '') {
+      window.location.href = target;
+    }
+    this.value = '';
+  });
+}
+  </script>
+</body>
+</html>
